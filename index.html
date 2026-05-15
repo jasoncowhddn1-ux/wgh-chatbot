@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>wgh studio</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+    ::-webkit-scrollbar{display:none;}
+    html,body{height:100%;background:#000;}
+    #app{
+      display:flex;flex-direction:column;
+      height:100dvh;max-width:430px;margin:0 auto;
+      background:#F2F2F7;
+      font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+      overflow:hidden;
+    }
+    .hdr{
+      background:rgba(242,242,247,0.9);
+      backdrop-filter:saturate(180%) blur(20px);
+      -webkit-backdrop-filter:saturate(180%) blur(20px);
+      border-bottom:0.5px solid rgba(0,0,0,0.12);
+      padding:12px 16px 10px;
+      padding-top:max(12px,env(safe-area-inset-top));
+      display:flex;align-items:center;gap:10px;flex-shrink:0;
+    }
+    .logo{
+      width:36px;height:36px;border-radius:10px;
+      background:linear-gradient(145deg,#C8A96A,#9A7030);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      box-shadow:0 2px 8px rgba(160,120,64,0.4);
+    }
+    .logo span{font-size:15px;font-weight:700;color:#fff;}
+    .hdr-name{font-size:15px;font-weight:600;color:#000;letter-spacing:-0.3px;}
+    .hdr-sub{font-size:11px;color:#8E8E93;margin-top:1px;}
+    .online{width:8px;height:8px;border-radius:50%;background:#34C759;margin-left:auto;flex-shrink:0;box-shadow:0 0 0 2.5px rgba(52,199,89,0.2);}
+    .back{background:none;border:none;color:#007AFF;font-size:17px;cursor:pointer;padding:0 8px 0 0;font-family:inherit;}
+
+    .screen{display:none;flex-direction:column;flex:1;overflow:hidden;}
+    .screen.on{display:flex;}
+
+    .faq-grid{padding:12px 16px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex-shrink:0;}
+    .faq-card{
+      background:#fff;border-radius:13px;padding:11px 4px 10px;
+      display:flex;flex-direction:column;align-items:center;gap:5px;
+      cursor:pointer;border:none;font-family:inherit;
+      box-shadow:0 1px 3px rgba(0,0,0,0.07),0 0 0 0.5px rgba(0,0,0,0.06);
+      transition:transform 0.1s,opacity 0.1s;
+    }
+    .faq-card:active{transform:scale(0.92);opacity:0.7;}
+    .fi{font-size:22px;line-height:1;}
+    .fl{font-size:9.5px;font-weight:500;color:#3C3C43;text-align:center;line-height:1.3;}
+
+    .scroll{flex:1;overflow-y:auto;padding:0 16px 40px;}
+    .hero{text-align:center;padding:28px 12px 22px;}
+    .eyebrow{font-size:11px;font-weight:500;color:#C8A96A;letter-spacing:0.6px;margin-bottom:8px;text-transform:uppercase;}
+    .h-title{font-size:26px;font-weight:700;color:#000;letter-spacing:-0.5px;line-height:1.28;margin-bottom:10px;}
+    .h-body{font-size:14px;color:#6D6D72;line-height:1.65;letter-spacing:-0.1px;}
+
+    .actions{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+    .acard{
+      background:#fff;border-radius:16px;padding:14px 16px;
+      display:flex;align-items:center;gap:14px;
+      cursor:pointer;border:none;text-align:left;width:100%;font-family:inherit;
+      box-shadow:0 1px 3px rgba(0,0,0,0.07),0 0 0 0.5px rgba(0,0,0,0.06);
+      transition:transform 0.1s,opacity 0.1s;
+    }
+    .acard:active{transform:scale(0.98);opacity:0.8;}
+    .aicon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .atitle{font-size:15px;font-weight:600;color:#000;letter-spacing:-0.3px;margin-bottom:2px;}
+    .adesc{font-size:12px;color:#8E8E93;letter-spacing:-0.1px;line-height:1.4;}
+    .chev{color:#C7C7CC;font-size:22px;margin-left:auto;flex-shrink:0;}
+
+    .ch-box{background:#fff;border-radius:16px;padding:14px 16px 16px;box-shadow:0 1px 3px rgba(0,0,0,0.07),0 0 0 0.5px rgba(0,0,0,0.06);}
+    .ch-title{font-size:11px;font-weight:600;color:#8E8E93;letter-spacing:0.4px;margin-bottom:14px;text-transform:uppercase;}
+    .ch-row{display:flex;justify-content:space-around;}
+    .ch-link{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;}
+    .ch-ic{width:42px;height:42px;background:#F2F2F7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform 0.1s;}
+    .ch-link:active .ch-ic{transform:scale(0.88);}
+    .ch-lb{font-size:10px;color:#8E8E93;}
+
+    .ph-wrap{text-align:center;padding:22px 0 4px;}
+    .ph{font-size:12px;color:#C8A96A;line-height:2.1;}
+
+    .chips{padding:8px 16px 4px;display:flex;gap:7px;overflow-x:auto;flex-shrink:0;}
+    .chip{
+      background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:20px;
+      padding:6px 13px;font-size:12px;font-weight:500;color:#3C3C43;
+      cursor:pointer;flex-shrink:0;white-space:nowrap;font-family:inherit;
+      box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:opacity 0.1s;
+    }
+    .chip:active{opacity:0.55;}
+
+    .chat-area{flex:1;overflow-y:auto;padding:12px 14px 4px;}
+    .empty{text-align:center;padding:48px 20px;color:#C7C7CC;font-size:14px;letter-spacing:-0.2px;}
+
+    .row-ai{display:flex;align-items:flex-end;gap:8px;margin-bottom:8px;}
+    .row-me{display:flex;justify-content:flex-end;margin-bottom:8px;}
+    .avt{
+      width:28px;height:28px;border-radius:8px;
+      background:linear-gradient(145deg,#C8A96A,#9A7030);
+      display:flex;align-items:center;justify-content:center;
+      font-size:11px;font-weight:700;color:#fff;flex-shrink:0;
+      box-shadow:0 1px 4px rgba(160,120,64,0.3);
+    }
+    .bai{
+      max-width:78%;background:#fff;color:#000;
+      border-radius:18px 18px 18px 4px;
+      padding:10px 14px;font-size:14px;line-height:1.65;letter-spacing:-0.2px;
+      white-space:pre-wrap;
+      box-shadow:0 1px 3px rgba(0,0,0,0.08),0 0 0 0.5px rgba(0,0,0,0.06);
+    }
+    .bme{
+      max-width:78%;background:#007AFF;color:#fff;
+      border-radius:18px 18px 4px 18px;
+      padding:10px 14px;font-size:14px;line-height:1.65;letter-spacing:-0.2px;
+      white-space:pre-wrap;
+    }
+    .typing{
+      background:#fff;border-radius:18px 18px 18px 4px;
+      padding:13px 15px;display:flex;align-items:center;gap:4px;
+      box-shadow:0 1px 3px rgba(0,0,0,0.08),0 0 0 0.5px rgba(0,0,0,0.06);
+    }
+    .td{width:6px;height:6px;border-radius:50%;background:#C7C7CC;animation:bonce 1.2s ease-in-out infinite;}
+    @keyframes bonce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+    .banner{
+      margin:8px 14px 0;background:rgba(255,255,255,0.96);
+      border:0.5px solid rgba(200,169,106,0.5);border-radius:14px;
+      padding:11px 13px;display:flex;align-items:center;gap:10px;flex-shrink:0;
+      box-shadow:0 1px 4px rgba(0,0,0,0.07);
+    }
+    .bn-title{font-size:13px;font-weight:600;color:#000;margin-bottom:2px;letter-spacing:-0.2px;}
+    .bn-sub{font-size:11px;color:#8E8E93;}
+    .bn-btn{padding:6px 13px;background:#C8A96A;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;}
+    .bn-x{background:none;color:#C7C7CC;border:none;font-size:20px;cursor:pointer;padding:0;flex-shrink:0;}
+
+    .ibar{
+      padding:8px 14px;
+      padding-bottom:max(20px,env(safe-area-inset-bottom));
+      background:rgba(242,242,247,0.94);
+      backdrop-filter:saturate(180%) blur(20px);
+      -webkit-backdrop-filter:saturate(180%) blur(20px);
+      border-top:0.5px solid rgba(0,0,0,0.1);
+      margin-top:6px;flex-shrink:0;
+    }
+    .iwrap{display:flex;gap:8px;align-items:center;}
+    .tinput{
+      flex:1;background:#fff;border:0.5px solid rgba(0,0,0,0.1);
+      border-radius:22px;padding:10px 16px;
+      font-size:15px;outline:none;color:#000;font-family:inherit;
+      letter-spacing:-0.2px;box-shadow:0 1px 2px rgba(0,0,0,0.05);
+    }
+    .tinput::placeholder{color:#8E8E93;}
+    .sbtn{
+      width:34px;height:34px;border-radius:50%;border:none;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;flex-shrink:0;transition:background 0.15s,transform 0.1s;
+    }
+    .sbtn:active{transform:scale(0.88);}
+
+    .consult-scroll{flex:1;overflow-y:auto;padding:36px 20px 60px;display:flex;flex-direction:column;align-items:center;}
+    .cbtn{
+      width:100%;padding:15px;background:#000;color:#fff;
+      border:none;border-radius:14px;font-size:16px;font-weight:600;
+      cursor:pointer;font-family:inherit;letter-spacing:-0.3px;margin-bottom:14px;
+      transition:opacity 0.1s;
+    }
+    .cbtn:active{opacity:0.7;}
+    .fcard{width:100%;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.07),0 0 0 0.5px rgba(0,0,0,0.06);}
+    .fhdr{padding:12px 16px 10px;border-bottom:0.5px solid rgba(0,0,0,0.08);}
+    .fhdr-txt{font-size:11px;font-weight:600;color:#8E8E93;letter-spacing:0.4px;text-transform:uppercase;}
+    .frow{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:0.5px solid rgba(0,0,0,0.06);}
+    .frow:last-child{border-bottom:none;}
+    .fkey{font-size:14px;color:#000;letter-spacing:-0.2px;}
+    .fval{font-size:13px;color:#8E8E93;}
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- WELCOME -->
+  <div id="s-welcome" class="screen on">
+    <div class="hdr">
+      <div class="logo"><span>w</span></div>
+      <div>
+        <div class="hdr-name">wgh studio</div>
+        <div class="hdr-sub">인테리어 전문 스튜디오</div>
+      </div>
+      <div class="online"></div>
+    </div>
+
+    <div class="faq-grid" id="faq-grid"></div>
+
+    <div class="scroll">
+      <div class="hero">
+        <div class="eyebrow">Worthful Gifts &amp; History</div>
+        <div class="h-title">안녕하세요,<br>무엇을 도와드릴까요?</div>
+        <div class="h-body">인테리어의 모든 과정이 좋은 기억이 될 수 있도록<br>wgh가 처음부터 함께합니다.</div>
+      </div>
+
+      <div class="actions">
+        <button class="acard" onclick="goChat(null)">
+          <div class="aicon" style="background:#F2F2F7">💬</div>
+          <div><div class="atitle">AI 상담 시작하기</div><div class="adesc">공정·기간·비용 등 편하게 물어보세요</div></div>
+          <span class="chev">›</span>
+        </button>
+        <button class="acard" onclick="showScreen('consult')">
+          <div class="aicon" style="background:#FFF9F0">📋</div>
+          <div><div class="atitle">상담 신청하기</div><div class="adesc">담당자가 순차적으로 연락드려요</div></div>
+          <span class="chev">›</span>
+        </button>
+      </div>
+
+      <div class="ch-box">
+        <div class="ch-title">채널</div>
+        <div class="ch-row">
+          <a href="https://wgh.imweb.me/index" target="_blank" class="ch-link"><div class="ch-ic">🌐</div><span class="ch-lb">홈페이지</span></a>
+          <a href="https://www.instagram.com/wgh.studio/" target="_blank" class="ch-link"><div class="ch-ic">📸</div><span class="ch-lb">인스타그램</span></a>
+          <a href="https://blog.naver.com/wghstudio" target="_blank" class="ch-link"><div class="ch-ic">📝</div><span class="ch-lb">블로그</span></a>
+          <a href="https://www.threads.com/@wgh.studio" target="_blank" class="ch-link"><div class="ch-ic">🧵</div><span class="ch-lb">스레드</span></a>
+          <a href="https://ohou.se/experts/myhome/15719595" target="_blank" class="ch-link"><div class="ch-ic">🏠</div><span class="ch-lb">오늘의집</span></a>
+        </div>
+      </div>
+
+      <div class="ph-wrap">
+        <div class="ph">인생에 몇 번 없는 인테리어 경험을</div>
+        <div class="ph">좋은 기억으로 남겨드리고 싶습니다</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONSULT -->
+  <div id="s-consult" class="screen">
+    <div class="hdr">
+      <button class="back" onclick="showScreen('welcome')">‹ 뒤로</button>
+      <div><div class="hdr-name">상담 신청</div><div class="hdr-sub">노션 폼으로 연결돼요</div></div>
+    </div>
+    <div class="consult-scroll">
+      <div style="font-size:52px;margin-bottom:18px">📋</div>
+      <div style="font-size:22px;font-weight:700;color:#000;margin-bottom:8px;letter-spacing:-0.5px;text-align:center">상담 신청하기</div>
+      <div style="font-size:14px;color:#6D6D72;line-height:1.7;text-align:center;margin-bottom:28px;letter-spacing:-0.2px">
+        아래 버튼으로 노션 폼이 열려요.<br>작성하시면 담당자가 순차적으로 연락드립니다 🙂
+      </div>
+      <button class="cbtn" onclick="window.open('https://bronzed-wednesday-210.notion.site/ef3eea5d7cf74ad5a94e503adac89be1','_blank')">
+        노션 폼 작성하기 →
+      </button>
+      <div class="fcard">
+        <div class="fhdr"><span class="fhdr-txt">입력 항목</span></div>
+        <div class="frow"><span class="fkey">성함·연락처</span><span class="fval">필수</span></div>
+        <div class="frow"><span class="fkey">현장 주소 및 평형</span><span class="fval">예) 송파구 26평</span></div>
+        <div class="frow"><span class="fkey">공간 카테고리</span><span class="fval">아파트·빌라·상업공간 등</span></div>
+        <div class="frow"><span class="fkey">컨설팅 범위</span><span class="fval">종합인테리어·단순공사 등</span></div>
+        <div class="frow"><span class="fkey">공사 예산</span><span class="fval">대략적인 범위</span></div>
+        <div class="frow"><span class="fkey">기타 문의사항</span><span class="fval">분위기, 이미지 등</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="s-chat" class="screen">
+    <div class="hdr">
+      <button class="back" onclick="resetChat()">‹ 뒤로</button>
+      <div class="logo" style="width:30px;height:30px;border-radius:8px"><span style="font-size:12px">w</span></div>
+      <div style="margin-left:2px"><div class="hdr-name">wgh AI 상담</div><div class="hdr-sub">편하게 물어보세요</div></div>
+      <div class="online"></div>
+    </div>
+    <div class="chips" id="chat-chips"></div>
+    <div class="chat-area" id="chat-area">
+      <div class="empty">궁금한 점을 편하게 물어보세요 🏠</div>
+    </div>
+    <div id="banner" style="display:none" class="banner">
+      <span style="font-size:20px;flex-shrink:0">📋</span>
+      <div style="flex:1">
+        <div class="bn-title">상담 신청하실 수 있어요</div>
+        <div class="bn-sub">폼 작성 → 노션 자동 등록 → 순차 연락</div>
+      </div>
+      <button class="bn-btn" onclick="showScreen('consult')">신청 →</button>
+      <button class="bn-x" onclick="document.getElementById('banner').style.display='none'">×</button>
+    </div>
+    <div class="ibar">
+      <div class="iwrap">
+        <input id="txt" class="tinput" placeholder="메시지 입력..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"/>
+        <button id="sbtn" class="sbtn" style="background:#E5E5EA" onclick="sendMsg()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const FAQS = [
+  {q:"공사 기간이 얼마나 걸리나요?", icon:"⏱", s:"공사 기간"},
+  {q:"공정 순서가 어떻게 되나요?", icon:"🏗", s:"공정 순서"},
+  {q:"견적은 어떻게 받을 수 있나요?", icon:"📋", s:"견적 안내"},
+  {q:"시공 전에 무엇을 준비해야 하나요?", icon:"✅", s:"준비 사항"},
+  {q:"하자보수 기준이 어떻게 되나요?", icon:"🔧", s:"하자보수"},
+  {q:"어떤 서비스를 제공하나요?", icon:"🏠", s:"서비스 종류"},
+  {q:"공사 예산은 얼마나 필요한가요?", icon:"💰", s:"예산 안내"},
+];
+
+const SYSTEM = `당신은 wgh 인테리어 스튜디오의 친절한 고객 상담 AI입니다.
+
+[wgh 소개]
+서울 기반 인테리어 전문 스튜디오. 설계부터 시공·마감까지 일관된 퀄리티.
+오래 살아도 질리지 않는 공간을 만드는 것이 철학입니다.
+
+[서비스]
+종합인테리어(설계~마감), 단순공사(도배·마루·타일), 홈스타일링, 공간브랜딩
+공간: 아파트, 빌라, 단독주택, 상업공간
+
+[공정 순서]
+철거 → 설비 → 전기 → 목공 → 도장 → 바닥 → 타일 → 필름/도배 → 조명·가구·마감 → 입주청소
+
+[공사 기간]
+20평대: 4~6주 / 30평대: 6~8주 (평수·공정 범위에 따라 달라짐)
+
+[예산]
+3천~5천만원 / 5천~1억 / 1억 이상 / 상담 후 결정
+정확한 견적은 현장 방문 후 산출 (방문 상담 무료)
+
+[상담 프로세스]
+문의 → 일정 확정 → 현장 방문·견적 → 계약 → 공사 → 준공·입주청소 → 하자보수
+
+[시공 전 준비사항]
+입주 희망 날짜, 가구·가전 배치 계획, 레퍼런스 이미지, 평면도(없으면 실측)
+
+[하자보수]
+준공 후 1년 이내 무상
+
+[답변 규칙]
+- 따뜻하고 친근한 어조, 2~5문장으로 핵심만
+- 견적·방문 상담 필요시 "상담 신청을 이용해주세요 😊" 안내
+- 이모지 1~2개`;
+
+let msgs = [];
+let loading = false;
+
+// FAQ 그리드 렌더
+const grid = document.getElementById('faq-grid');
+const chips = document.getElementById('chat-chips');
+FAQS.forEach(f => {
+  const btn = document.createElement('button');
+  btn.className = 'faq-card';
+  btn.innerHTML = `<span class="fi">${f.icon}</span><span class="fl">${f.s}</span>`;
+  btn.onclick = () => goChat(f.q);
+  grid.appendChild(btn);
+
+  const chip = document.createElement('button');
+  chip.className = 'chip';
+  chip.textContent = f.icon + ' ' + f.s;
+  chip.onclick = () => { if(!loading) sendMsg(f.q); };
+  chips.appendChild(chip);
+});
+
+// 입력창 색상
+const txt = document.getElementById('txt');
+const sbtn = document.getElementById('sbtn');
+txt.addEventListener('input', () => {
+  sbtn.style.background = txt.value.trim() ? '#007AFF' : '#E5E5EA';
+});
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('on');
+}
+
+function goChat(q) {
+  showScreen('chat');
+  if (q) setTimeout(() => sendMsg(q), 80);
+}
+
+function resetChat() {
+  msgs = [];
+  document.getElementById('chat-area').innerHTML = '<div class="empty">궁금한 점을 편하게 물어보세요 🏠</div>';
+  document.getElementById('banner').style.display = 'none';
+  showScreen('welcome');
+}
+
+function addBubble(role, text) {
+  const area = document.getElementById('chat-area');
+  const empty = area.querySelector('.empty');
+  if (empty) empty.remove();
+
+  const row = document.createElement('div');
+  if (role === 'user') {
+    row.className = 'row-me';
+    row.innerHTML = `<div class="bme">${text}</div>`;
+  } else {
+    row.className = 'row-ai';
+    row.innerHTML = `<div class="avt">w</div><div class="bai">${text}</div>`;
+  }
+  area.appendChild(row);
+  area.scrollTop = area.scrollHeight;
+  return row;
+}
+
+function addTyping() {
+  const area = document.getElementById('chat-area');
+  const row = document.createElement('div');
+  row.className = 'row-ai';
+  row.id = 'typing-row';
+  row.innerHTML = `<div class="avt">w</div><div class="typing"><span class="td" style="animation-delay:0s"></span><span class="td" style="animation-delay:0.18s"></span><span class="td" style="animation-delay:0.36s"></span></div>`;
+  area.appendChild(row);
+  area.scrollTop = area.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-row');
+  if (t) t.remove();
+}
+
+async function sendMsg(override) {
+  const msg = override || txt.value.trim();
+  if (!msg || loading) return;
+  txt.value = '';
+  sbtn.style.background = '#E5E5EA';
+  loading = true;
+
+  msgs.push({role:'user', content: msg});
+  addBubble('user', msg);
+  addTyping();
+
+  if (['상담','견적','방문','계약','신청','연락'].some(k => msg.includes(k))) {
+    document.getElementById('banner').style.display = 'flex';
+  }
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({messages: msgs, system: SYSTEM}),
+    });
+    const data = await res.json();
+    const reply = data.content?.find(b => b.type === 'text')?.text || '죄송합니다, 잠시 후 다시 시도해 주세요.';
+    msgs.push({role:'assistant', content: reply});
+    removeTyping();
+    addBubble('assistant', reply);
+  } catch(e) {
+    removeTyping();
+    addBubble('assistant', '일시적인 오류가 발생했어요. 잠시 후 다시 시도해 주세요.');
+  }
+
+  loading = false;
+}
+</script>
+</body>
+</html>
